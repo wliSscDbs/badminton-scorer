@@ -247,6 +247,19 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
  .pap{position:relative;height:var(--ph,715px);overflow:hidden;break-inside:avoid}
  .pp{position:absolute;left:0;top:0;zoom:1.3333;transform:scale(.75);transform-origin:0 0}
 }
+
+/* v7: Safari(iOS含む)は縮小の仕組み(zoom+transform)を使わず、用紙幅に合わせて自動で収める */
+@media print{
+ html.wk .pap{height:auto!important;overflow:visible}
+ html.wk .pp{position:static;zoom:1;transform:none;width:100%;min-width:0}
+ html.wk .ph{grid-template-columns:16% 1fr 18%;gap:0 2%}
+ html.wk .hb{width:100%}
+ html.wk .gb{width:100%}
+ html.wk .gb col.c1{width:1.8%}html.wk .gb col.c2{width:9.2%}html.wk .gb col.c3{width:2.9%}
+ html.wk .gb col:not([class]){width:auto}
+ html.wk .gb td{font-size:10px}html.wk .gb td.nm,html.wk .gb td.ds{font-size:10px}html.wk .gb td.bx{font-size:16px}
+ html.wk .hb td.hn,html.wk .hnw div{font-size:14px}html.wk .sl span{font-size:13px}html.wk .sc3 .wn{font-size:26px}html.wk .hb td.ng{font-size:24px}
+}
 </style></head><body>
 <main id="app"></main><div id="toast"></div>
 <script>
@@ -477,7 +490,7 @@ function rPaper(){
  return `<div class="scroll"><div class="pp">
   <div class="pt">ス　コ　ア　シ　ー　ト</div>
   <div class="ph"><div class="pi">${ln('大会名称：',esc(c.title))}${ln('開催日付：',esc((m.date||'').split(' ')[0]))}${ln('開催場所：')}${ln('コート番号：')}</div>
-   <table class="hb"><colgroup><col style="width:42px"><col style="width:189px"><col style="width:189px"><col style="width:189px"><col style="width:42px"></colgroup><tr><th colspan="2">選 手 名 ・ 所 属</th><th>ス コ ア</th><th colspan="2">選 手 名 ・ 所 属</th></tr>
+   <table class="hb"><colgroup><col style="width:6.45%"><col style="width:29.03%"><col style="width:29.03%"><col style="width:29.03%"><col style="width:6.45%"></colgroup><tr><th colspan="2">選 手 名 ・ 所 属</th><th>ス コ ア</th><th colspan="2">選 手 名 ・ 所 属</th></tr>
    <tr class="hr1">${side('A')}${nmc('A')}<td class="hs"><div class="sc3"><b class="wn">${r.w.A}</b><div class="sls">${sl}</div><b class="wn">${r.w.B}</b></div></td>${nmc('B')}${side('B')}</tr></table>
    <div class="pi">${ln('種　　目：',d?'ダブルス':'シングルス')}${ln('開始時刻：')}${ln('終了時刻：')}${ln('主　　審：')}</div></div>
   ${Array.from({length:c.games},(_,gi)=>block(gi)).join('')}
@@ -485,5 +498,6 @@ function rPaper(){
   <div class="lg">（凡例）　W:警告　F：フォルト　D：失格　S：中断　I：ケガ　R:棄権　レ：レフェリー</div>
  </div></div>`}
 function rSheet(){return `<div class="scr">${rScr()}</div><div class="pap" style="--ph:${190+152*V.cfg.games+70}px">${rPaper()}</div>`}
+{const u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/Safari/.test(u)&&!/Chrome|Chromium|Edg|Android/.test(u);if(ios||saf)document.documentElement.classList.add('wk')}
 load();render();
 </script></body></html>
