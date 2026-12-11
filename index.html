@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>バドミントン スコアラー</title>
+<style>
+:root{--bg:#f1f4f2;--card:#fff;--tx:#12201a;--mu:#62746b;--bd:#d9e1dc;--court:#1d7a4f;--A:#1d5fd1;--B:#d6336c;--sv:#f5a524;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#17211c;--tx:#e6efe9;--mu:#8ea397;--bd:#2a3a32;--court:#145a3a;--A:#6aa2ff;--B:#ff7aa8}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#17211c;--tx:#e6efe9;--mu:#8ea397;--bd:#2a3a32;--court:#145a3a;--A:#6aa2ff;--B:#ff7aa8}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:10px 16px 16px}
+h1{font-size:26px;margin:8px 0 4px;letter-spacing:.02em}
+h2{font-size:19px;margin:0 0 12px}
+p.mu,.mu{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-weight:700;margin:8px 0}
+.btn.pri{background:var(--court);border-color:var(--court);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:64px;padding:12px 8px;border-radius:10px;border:2px solid var(--bd);background:var(--card);font-weight:700;text-align:center}
+.chip.on{border-color:var(--court);background:var(--court);color:#fff}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tA{color:var(--A)}.tB{color:var(--B)}
+.nav{display:flex;gap:8px}.nav .btn{margin:8px 0}
+/* court */
+.cw{position:relative;width:100%;aspect-ratio:1340/610;border-radius:8px;overflow:hidden;background:var(--court)}
+.cw svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cb{fill:var(--court)}.cl{stroke:#fff;stroke-width:7;fill:none}.cn{stroke:#fff;stroke-width:12;stroke-dasharray:22 14;fill:none}.ar{stroke:#ffe27a;stroke-width:9;stroke-dasharray:26 16;fill:none}.hs{fill:var(--sv);opacity:.9}.hr{fill:#fff;opacity:.3}
+.pl{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:2px;overflow:hidden}
+.pl b{font-size:14px;line-height:1.15;word-break:break-all;text-shadow:0 1px 2px #0007}
+.pl small{position:absolute;top:2px;left:4px;font-size:10px;opacity:.85}
+.pl i{font-style:normal;font-size:10px;font-weight:700}
+.pl.srv{color:#2a1a00}.pl.srv b{text-shadow:none}
+.tgr{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:6px 0 10px}
+.sd{width:34px;height:34px;margin-top:2px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);color:var(--mu);font-size:16px;padding:0}
+.sd:active{transform:scale(.92)}
+.th{text-align:center}
+.th input{width:100%;border:0;border-bottom:1.5px solid var(--bd);border-radius:0;background:none;text-align:center;font:inherit;font-weight:800;font-size:19px;color:inherit;padding:4px 0;outline:none}
+.th input::placeholder{color:var(--mu);font-weight:500}.th input:focus{border-color:currentColor}
+.fs2{border:0;background:none;font-size:12px;color:var(--mu);padding:8px 4px 2px}
+.fs2.on{color:color-mix(in srgb,var(--sv) 65%,var(--tx));font-weight:700}
+.pl input{width:80%;background:none;border:0;border-bottom:1.5px solid #fff8;border-radius:0;color:#fff;text-align:center;font:inherit;font-weight:700;font-size:16px;padding:3px 0;outline:none;margin-top:6px}
+.pl input::placeholder{color:#fff9;font-weight:400}.pl input:focus{border-color:#fff}
+.pl.srv input{color:#2a1a00;border-color:#2a1a0088}.pl.srv input::placeholder{color:#2a1a0099}.pl.srv input:focus{border-color:#2a1a00}
+.sw{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#145a3a;font-size:16px;font-weight:800;box-shadow:0 1px 5px #0006;padding:0;z-index:2}
+/* score */
+.board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:4px;margin:8px 0}
+.board .sc{font-size:clamp(44px,8vh,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.board .tn{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:var(--sv);color:#2a1a00;font-size:11px;font-weight:700;min-height:20px}
+.call{text-align:center;margin:8px 0 2px;padding:5px 10px;border-radius:12px;background:var(--card);border:2px solid var(--sv)}
+.call b{font-size:16px;line-height:1.3}.call .mu{font-size:11px;line-height:1.3}
+.info{text-align:center;font-size:13px;margin:4px 0;min-height:0}
+.plus{height:clamp(56px,9vh,84px);border-radius:14px;border:0;color:#fff;font-size:clamp(36px,6vh,52px);line-height:1;font-weight:800;width:100%}
+.plus.A{background:var(--A)}.plus.B{background:var(--B)}
+:root[data-theme="dark"] .plus,:root:not([data-theme="light"]) .plus{color:#07120d}
+.hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:92%;text-align:center}
+#toast.on{opacity:1}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
+.scroll{overflow-x:auto;max-width:100%}
+.sheet td.a{color:var(--A);font-weight:700}
+.sheet td.b{color:var(--B);font-weight:700}
+.sheet td.i{border-right:2.5px solid var(--tx)}
+.sheet.full td.i{width:28px}.sheet.full td.fn{width:38px}
+.sheet td.xs{background:linear-gradient(to top right,transparent calc(50% - .7px),var(--tx) 50%,transparent calc(50% + .7px));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cr{display:inline-block;padding:0 4px;border:1.5px solid currentColor;border-radius:99px;line-height:1.35}
+.sheet td,.sheet th{min-width:0;font-size:10px;padding:2px 0}
+.sheet th.l{min-width:0;text-align:left;font-size:11px;padding:2px 4px}
+.hh{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.hh h2{margin:0}
+.clr{border:0;background:none;font-size:13px;color:var(--mu);padding:6px 10px;border-radius:99px}
+.clr.on{background:#c0262d;color:#fff;font-weight:700}
+.hrow{display:flex;align-items:center;gap:4px;margin:6px 0;padding-right:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.hrow .hist{margin:0;flex:1;min-width:0;border:0;background:none}
+.del{flex:0 0 auto;min-width:36px;height:36px;border:0;border-radius:99px;background:none;font-size:17px;opacity:.7}
+.del:hover{opacity:1}
+.del.on{background:#c0262d;color:#fff;opacity:1;font-size:12px;font-weight:700;padding:0 12px}
+.btn.dng{background:#c0262d;border-color:#c0262d;color:#fff;font-size:13px;font-weight:700}
+.hist{display:block;width:100%;text-align:left;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);margin:6px 0}
+.win{font-size:24px;font-weight:800;text-align:center;margin:8px 0}
+.ci{vertical-align:-3px;margin:0 1px}
+.sheet{table-layout:fixed;border-collapse:collapse}
+.sheet th.l{width:88px;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet td,.sheet th:not(.l){width:16px}
+.sheet td.s{background:color-mix(in srgb,var(--tx) 18%,transparent);font-weight:800}
+.sheet tr.tm th,.sheet tr.tm td{border-top:2px solid var(--tx)}
+.sheet.full{margin-top:6px}
+.sheet.full th.l{position:sticky;left:0;background:var(--card);z-index:1}
+.sheet.full td,.sheet.full th:not(.l){width:auto}
+.nc{display:flex;align-items:center;gap:3px}.nn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nc svg{flex:none}
+.chunks{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hd2{display:flex;gap:6px 18px;align-items:flex-end;flex-wrap:wrap;padding:10px 12px}
+.hi{flex:1 1 220px;font-size:13px}.hi b{font-size:15px}
+.mini{width:auto;font-size:12px}.mini th,.mini td{padding:2px 8px;white-space:nowrap}
+.sg{flex:1 1 180px;display:grid;gap:12px}.sg span{border-bottom:1px solid var(--tx);font-size:11px;padding-top:8px}
+.gt{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.gn{font-weight:700;font-size:13px;letter-spacing:.08em}.gs{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.gw,.gst{font-size:11px;color:var(--mu)}
+@media print{
+ .sheet.full{width:100%!important}
+ .sh{display:none!important}
+ .card{border:0!important;background:none!important;border-radius:0;padding:0!important;margin:0 0 10px!important}
+ .hd2{border-bottom:1.2px solid #111!important;padding-bottom:6px!important;margin-bottom:12px!important}
+ .hi b{font-size:16px!important;letter-spacing:.04em}
+ .gt{gap:2px 12px}.gn{font-size:10px;color:#555}.gs{font-size:15px}.gw,.gst{font-size:9px;color:#555}
+ .sheet.full{border-collapse:collapse;margin-top:3px}
+ .sheet.full th,.sheet.full td{border:0;border-bottom:.5px solid #d3d7db;height:13px}
+ .sheet.full tr:first-child th{color:#777;font-weight:400;border-bottom:.8px solid #111}
+ .sheet.full tr.tm th,.sheet.full tr.tm td{border-top:.8px solid #8a9096}
+ .sheet.full td.s{background:#e2e5e8}
+ .sheet.full td.a,.sheet.full td.b{background:none;font-weight:800}.sheet.full td.a{color:var(--A)}.sheet.full td.b{color:var(--B)}
+ .sheet.full th.l{font-weight:600}.mini th,.mini td{border:0!important}.mini tr:first-child th{color:#777;font-weight:400}
+
+ @page{size:A4 landscape;margin:8mm}
+ :root{--bg:#fff;--card:#fff;--tx:#000;--bd:#999;--A:#1d5fd1;--B:#d6336c}
+ .noprint{display:none!important}
+ main{max-width:none;padding:0}.card{break-inside:avoid;border-color:#999}
+ .sh{font-size:13px;margin:0 0 3px}.card{padding:4px 8px;margin:4px 0}.hd2{flex-wrap:nowrap;padding:4px 8px;gap:14px}.hi{flex:1 1 auto;font-size:10px}.hi b{font-size:12px}.mini{font-size:10px}.mini th,.mini td{padding:1px 6px}.sg{flex:0 0 200px;gap:8px}.sg span{font-size:9px;padding-top:4px}
+ .card .mu{font-size:9px!important;margin:0}.sheet.full{margin-top:2px}p.mu{font-size:9px;margin:2px 0}
+ .scroll{overflow:visible}
+ .sheet.full td,.sheet.full th{font-size:8px;padding:1px 0}.sheet.full th.l{font-size:10px;padding:1px 4px}
+ .sheet td.s,.sheet td.a,.sheet td.b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== 公式様式スコアシート ===== */
+.pp{min-width:980px;font-size:12px;--rh:19px;color:var(--tx);background:var(--card);padding:10px}
+.pt{text-align:center;font-size:20px;font-weight:700;letter-spacing:.2em;margin:4px 0 12px}
+.ph{display:grid;grid-template-columns:168px 651px 188px;justify-content:space-between;align-items:stretch;margin-bottom:12px}
+.pi{display:flex;flex-direction:column;justify-content:space-between}
+.pi .ln{display:flex;align-items:flex-end;height:18px;border-bottom:1px solid var(--tx);font-size:11px;white-space:nowrap}.pi .ln u{flex:1;text-decoration:none;padding-left:4px;font-size:12px;overflow:hidden}
+.hb{width:651px;table-layout:fixed;border-collapse:collapse;border:2px solid var(--tx)}
+.hb th{font-weight:400;font-size:11px;letter-spacing:.2em;height:18px;border:0;border-bottom:1px solid var(--tx);padding:0}.hb th+th{border-left:1px solid var(--tx)}
+.hb td{padding:0;vertical-align:middle;text-align:center}
+.hb .hr1{height:98px}
+.hb td.ng{border-right:1px solid var(--tx);border-left:0;font-weight:700;font-size:15px}
+.hb td.ng:last-child{border-right:0;border-left:1px solid var(--tx)}
+.hb td.hn{}.hb td.hn b{font-size:14px}.hb td.hn span{font-size:11px;color:var(--mu)}
+.hb td.hs{border-left:1px solid var(--tx);border-right:1px solid var(--tx);padding:0;vertical-align:top}.sls{display:flex;flex-direction:column;height:98px}
+.sl{display:grid;grid-template-columns:22% 56% 22%;align-items:center;flex:1}
+.sl b{font-size:15px;font-variant-numeric:tabular-nums}.sl i{font-style:normal;border-left:1px dotted var(--tx);border-right:1px dotted var(--tx);align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.gb{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;break-inside:avoid}
+.gb col.c1{width:1.8%}.gb col.c2{width:9.2%}.gb col.c3{width:2.9%}
+.gb td{border:1px solid var(--mu);padding:0;height:var(--rh);text-align:center;font-size:11px;font-weight:700;overflow:hidden;line-height:1;font-variant-numeric:tabular-nums}
+.gb.sg1 td{height:calc(var(--rh)*2)}
+.gb td.a{color:var(--A)}.gb td.b{color:var(--B)}
+.gb td.gl{writing-mode:vertical-rl;text-orientation:upright;font-size:10px;font-weight:400;letter-spacing:0;border:2px solid var(--tx)}
+.gb td.nm{text-align:left;padding-left:4px;font-size:12px;border-color:var(--tx);white-space:nowrap}
+.gb td.ds{color:var(--mu);font-weight:400;border-right:2px solid var(--tx)}
+.gb td.nb{border:0;border-right:2px solid var(--tx)}
+.gb tr.r0 td:not(.nb){border-top:2px solid var(--tx)}
+.gb tr.rl td:not(.nb){border-bottom:2px solid var(--tx)}
+.gb tr.rl td.nb{border-bottom:0}
+.gb tr.tm td:not(.nb):not(.xs){border-top:1.5px solid var(--tx)}
+.gb tr td:last-child{border-right:2px solid var(--tx)}
+.gb td.bx{border:2px solid var(--tx);font-size:16px}
+.gb td.xs{background:linear-gradient(to top right,transparent calc(50% - .7px),var(--tx) 50%,transparent calc(50% + .7px))}
+.gb td.bx .cr{padding:0 6px;border-width:2px}
+.sgn{display:flex;justify-content:space-between;gap:48px;margin-top:26px;font-size:14px}
+.sgn span{flex:1;border-bottom:1px solid var(--tx);padding-bottom:2px}
+.lg{text-align:right;font-size:10px;margin-top:10px;color:var(--mu)}
+@media print{
+ .pp{min-width:0;width:100%;font-size:8pt;--rh:18px;padding:0;background:#fff;color:#000}
+ :root{--mu:#000;--A:#000;--B:#000}
+ .scroll{overflow:visible}
+ .pt{font-size:16pt;margin:0 0 4mm}
+ .pi .ln{font-size:8pt}.pi .ln u{font-size:8pt}
+ .hb th{font-size:7.5pt}.hb td.hn b{font-size:10pt}.hb td.hn span{font-size:8pt}.sl b{font-size:10pt}.hb td.ng{font-size:10pt}
+ .gb{margin-top:2.5mm}.gb td{font-size:8pt}.gb td.nm{font-size:9pt}.gb td.gl{font-size:7.5pt}.gb td.bx{font-size:12pt}
+ .gb td.xs{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .gb td{border:1px dotted #000}
+ .gb td.nb{border:0;border-right:2px solid #000}
+ .gb tr.r0 td:not(.nb){border-top:2px solid #000}.gb tr.rl td:not(.nb){border-bottom:2px solid #000}.gb tr.rl td.nb{border-bottom:0}
+ .gb tr.tm td:not(.nb):not(.xs){border-top:1px dotted #000}
+ .gb tr td:last-child{border-right:2px solid #000}
+ .gb td.gl,.gb td.bx{border:2px solid #000}.gb td.ds{border-right:2px solid #000}
+ .gb{width:1051px;border-collapse:collapse}
+ .gb col.c1{width:19px}.gb col.c2{width:98px}.gb col.c3{width:31px}.gb col:not([class]){width:21px}
+ .pp{width:1051px}
+ .hb{border-width:2px}.hb td.ng,.hb td.hs,.hb th,.hb th+th{border-color:#000}.hb td.hs{border-width:1px}.sl i{border-width:1px}
+ .sgn{margin-top:8mm;font-size:10pt}.lg{font-size:7pt;margin-top:3mm;color:#000}
+}
+.pap{display:none}
+@media print{.scr{display:none!important}.pap{display:block}}
+
+/* v2: 見本に合わせた調整 */
+.hb td.ng{font-size:28px;font-weight:400}
+.hb td.hn{padding:0;vertical-align:top;text-align:left}
+.hnw{display:flex;flex-direction:column;height:98px}
+.hnw div{flex:1;display:flex;align-items:center;justify-content:center;border-bottom:1px dotted var(--tx);font-size:17px;line-height:1;overflow:hidden;white-space:nowrap}
+.hnw div:last-child{border-bottom:0}.hnw div.pn{justify-content:flex-start;padding-left:6px}
+.sc3{display:grid;grid-template-columns:22% 56% 22%;height:98px}
+.sc3 .wn{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:400}
+.sc3 .sls{border-left:1px dotted var(--tx);border-right:1px dotted var(--tx)}
+.sl{display:grid;grid-template-columns:1fr 24% 1fr;text-align:center;align-items:center;flex:1}.sl span{font-size:15px}
+.gb td{font-weight:400;font-size:12px}.gb td.nm{font-weight:400;font-size:12px}
+.gb td.ds{font-size:12px;font-weight:400;color:var(--tx)}
+.gb td.bx{font-size:20px;font-weight:400}
+.gb td.xs{background:linear-gradient(to top right,transparent calc(50% - 1.3px),var(--tx) 50%,transparent calc(50% + 1.3px))}
+
+/* v3: 視認性 */
+@media print{
+ .gb td{border:1px dotted #9a9a9a;font-size:13px;font-weight:500;color:#000;vertical-align:middle;line-height:1.1}
+ .gb td.a,.gb td.b{color:#000;font-weight:500}
+ .gb td.nm,.gb td.ds{font-size:12.5px;font-weight:500}
+ .gb td.nm{border-color:#9a9a9a}
+ .gb tr.tm td:not(.nb):not(.xs){border-top:1px dotted #9a9a9a}
+ .gb tr.r0 td:not(.nb){border-top:2px solid #000}.gb tr.rl td:not(.nb){border-bottom:2px solid #000}
+ .gb tr td:last-child{border-right:2px solid #000}
+ .gb td.gl,.gb td.bx{border:2px solid #000}.gb td.ds{border-right:2px solid #000}
+ .gb td.nb{border:0;border-right:2px solid #000}.gb tr.rl td.nb{border-bottom:0}
+ .gb td.xs{border-top:0;border-bottom:0}
+ .hnw div{border-bottom:1px dotted #9a9a9a}.sc3 .sls{border-left:1px dotted #9a9a9a;border-right:1px dotted #9a9a9a}
+ .hb td.hs{border-color:#000}
+}
+
+/* v4: Excel見本(罫線)に合わせる  hair=薄い点線 / thin=実線1px / medium=2px / double */
+@media print{
+ .pp{font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+ .gb td{border:1px dotted #8c8c8c}
+ .gb td.nm{border-left:1px solid #000;border-right:1px solid #000}
+ .gb td.ds{border-left:1px solid #000;border-right:1px dotted #8c8c8c}
+ .gb td.ds+td,.gb td.nb+td{border-left:3px double #000}
+ .gb td.nb{border:0!important}
+ .gb tr.tm td:not(.nb):not(.xs){border-top:1px solid #000}
+ .gb tr.r0 td:not(.nb){border-top:2px solid #000}.gb tr.rl td:not(.nb){border-bottom:2px solid #000}
+ .gb tr td:last-child{border-right:2px solid #000}
+ .gb td.gl{border:2px solid #000;border-right:1px solid #000}
+ .gb td.bx{border:2px solid #000;border-left:3px double #000;font-weight:700;font-size:22px}
+ .gb td.ba{border-bottom:1px solid #000}.gb td.bb{border-top:1px solid #000}
+ .hnw div{border-bottom:1px dotted #8c8c8c}.hnw div:nth-child(2){border-bottom:1px dotted #333}
+ .hnw div:last-child{border-bottom:0}
+ .sc3 .sls{border-left:1px dotted #333;border-right:1px dotted #333}
+ .hb td.ng{font-weight:700;font-size:32px}.sc3 .wn{font-size:34px}.hnw div{font-size:19px}.sl span{font-size:18px}
+}
+</style></head><body>
+<main id="app"></main><div id="toast"></div>
+<script>
+const $=q=>document.querySelector(q),K='bm_scorer_v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D={teams:{A:'',B:''},cfg:{type:'D',games:3,pts:21,cap:30,title:''},names:{A:['',''],B:['','']},first:'A',pos:{A:[0,1],B:[0,1]},leftStart:'A'};
+let M=null,H=[],V=null,scr='home';
+function save(){try{localStorage.setItem(K,JSON.stringify({D,M,H}))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(K)||'null');if(j){D=j.D||D;D.teams=D.teams||{A:'',B:''};M=j.M||null;H=j.H||[]}}catch(e){}}
+const isD=c=>c.type==='D',oth=t=>t==='A'?'B':'A',clone=o=>JSON.parse(JSON.stringify(o));
+const nm=(m,t,i)=>m.names[t][i].trim()||(isD(m.cfg)?t+(i+1):t);
+const tn=(m,t)=>((m.teams||{})[t]||'').trim()||(isD(m.cfg)?nm(m,t,0)+'・'+nm(m,t,1):nm(m,t,0));
+function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ===== 得点イベントから全状態を再現（サービス順・左右位置・ゲーム判定） ===== */
+function replay(m){
+ const c=m.cfg,need=Math.ceil(c.games/2),d=isD(c),half=Math.ceil(c.pts/2);
+ let start={A:[...m.pos.A],B:[...m.pos.B]};
+ const ng=sv=>{const gp=(m.gp||{})[G.length];if(gp)start={A:[...gp.A],B:[...gp.B]};return{s:{A:0,B:0},sv,pos:{A:[...start.A],B:[...start.B]},log:[],chg:false}};
+ let G=[],w={A:0,B:0},g=ng(m.first),done=false,win=null;
+ for(const t of m.events){
+  const o=oth(t),sc=g.s[g.sv]%2,sp=d?g.pos[g.sv][sc]:0,rp=d?g.pos[oth(g.sv)][sc]:0;   // 得点が偶数→右 / 奇数→左
+  const e={t,sv:g.sv,sc,sp,rp};
+  if(g.sv===t){if(d)g.pos[t].reverse()}else g.sv=t;        // サーブ側が得点→位置交代 / レシーブ側が得点→サーブ権移動(位置そのまま)
+  g.s[t]++;e.np=d?g.pos[t][g.s[t]%2]:0;e.a=g.s.A;e.b=g.s.B;e.n=g.log.length+1;g.log.push(e);
+  const x=g.s[t],y=g.s[o];
+  if((x>=c.pts&&x-y>=2)||x>=c.cap){                          // 2点差 or 打ち切り
+   w[t]++;g.w=t;G.push(g);
+   if(w[t]>=need){done=true;win=t;g=null;break}
+   g=ng(t);                                                 // 次ゲームは勝者がサーブ
+  }else if(need>1&&w.A===need-1&&w.B===need-1&&!g.chg&&x===half&&y<half)g.chg=true; // 最終ゲーム折返しでコートチェンジ
+ }
+ let left=m.leftStart;
+ if(G.length%2)left=oth(left);
+ if(g&&g.chg)left=oth(left);
+ const pending=!!g&&d&&G.length>0&&!g.log.length&&!((m.gp||{})[G.length]||{}).ok; // ダブルス：次ゲーム前の立ち位置確認待ち
+ return{G,g,w,done,win,left,need,pending};
+}
+const canWin=(c,x,y)=>(x+1>=c.pts&&x+1-y>=2)||x+1>=c.cap;
+
+/* ===== 画面 ===== */
+function go(s){scr=s;render();window.scrollTo(0,0)}
+function render(){$('#app').innerHTML=({home:rHome,set:rSet,team:rTeam,score:rScore,result:rResult,sheet:rSheet})[scr]();const e=document.querySelector('.live .scroll');if(e)e.scrollLeft=Math.max(0,+e.dataset.end-e.clientWidth+24)}
+function courtHTML(m,g,left,edit){ // 実寸 13.40m×6.10m（ダブルス）の比率。単位は10cm
+ const d=isD(m.cfg),svT=g.sv,rc=oth(svT),sc=g.s[svT]%2;let hl='',lab='',cs,cr;
+ [left,oth(left)].forEach((t,si)=>{const isL=si===0;
+  [0,1].forEach(ci=>{ // 0=右 1=左（各チームから見て）
+   const top=isL?ci===1:ci===0;
+   const x0=isL?(d?76:0):868,x1=isL?472:(d?1264:1340),y0=top?(d?0:46):305,y1=top?305:(d?610:564);
+   const S=t===svT&&ci===sc,R=t===rc&&ci===sc;
+   if(S)cs=[(x0+x1)/2,(y0+y1)/2];if(R)cr=[(x0+x1)/2,(y0+y1)/2];
+   if(S||R)hl+=`<rect class="${S?'hs':'hr'}" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>`;
+   const idx=d?g.pos[t][ci]:0,has=d||ci===sc,p=has?nm(m,t,idx):'',tag=S?'<i>🏸 サーブ</i>':R?'<i>レシーブ</i>':'',pos=`left:${x0/13.4}%;top:${y0/6.1}%;width:${(x1-x0)/13.4}%;height:${(y1-y0)/6.1}%`;
+   if(edit&&has)lab+=`<div class="pl ${S?'srv':''}" style="${pos}"><small>${ci?'左':'右'}</small><input type="text" maxlength="12" value="${esc(m.names[t][idx])}" placeholder="選手名" aria-label="チーム${t} ${ci?'左':'右'}コートの選手名" oninput="setN('${t}',${idx},this.value)">${tag}</div>`;
+   else if(p)lab+=`<div class="pl ${S?'srv':''}" style="${pos}"><small>${ci?'左':'右'}</small><b>${esc(p)}</b>${tag}</div>`;
+  });
+  if(edit&&d)lab+=`<button class="sw" style="left:${(isL?274:1066)/13.4}%" onclick="swapN('${t}')" aria-label="チーム${t}の左右を入れ替え">↕</button>`;
+ });
+ let ar='';
+ if(cs&&cr){const dx=cr[0]-cs[0],dy=cr[1]-cs[1],n=Math.hypot(dx,dy),u=[dx/n,dy/n],a=[cs[0]+u[0]*130,cs[1]+u[1]*130],b=[cr[0]-u[0]*130,cr[1]-u[1]*130];
+  ar=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="44" markerHeight="44" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe27a"/></marker></defs><line class="ar" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" marker-end="url(#ah)"/>`}
+ const L='<path class="cl" d="M0 46H1340M0 564H1340M472 0V610M868 0V610M76 0V610M1264 0V610M0 305H472M868 305H1340"/>';
+ return `<div class="cw" role="img" aria-label="コート配置"><svg viewBox="0 0 1340 610" preserveAspectRatio="none"><rect class="cb" width="1340" height="610"/>${hl}<rect class="cl" x="3.5" y="3.5" width="1333" height="603"/>${L}<path class="cn" d="M670 0V610"/>${ar}</svg>${lab}</div>`}
+
+function rHome(){
+ const live=M&&!replay(M).done;
+ return `<h1>🏸 バドミントン スコアラー</h1><p class="mu">＋を押すだけで、サーブ順・左右位置・ゲーム判定を自動で管理します。</p>
+ <button class="btn pri" onclick="newMatch()">新しい試合</button>
+ ${live?`<button class="btn" onclick="go('score')">試合を続ける（${esc(tn(M,'A'))} vs ${esc(tn(M,'B'))}）</button>`:''}
+ ${H.length?`<div class="hh"><h2>試合履歴</h2><button class="clr ${armed==='all'?'on':''}" onclick="clearH()">${armed==='all'?'本当に全消去？':'🗑 全消去'}</button></div>`+H.map((h,i)=>{const r=replay(h),a=armed==='h'+h.id;return `<div class="hrow"><button class="hist" onclick="openH(${i})"><b>${esc(h.cfg.title||'試合')}</b> <span class="mu">${esc(h.date)}</span><br><span class="tA">${esc(tn(h,'A'))}</span> ${r.w.A}-${r.w.B} <span class="tB">${esc(tn(h,'B'))}</span></span></button><button class="del ${a?'on':''}" onclick="delH(${i})" aria-label="この履歴を削除">${a?'削除する？':'🗑'}</button></div>`}).join(''):''}`;
+}
+function newMatch(){go('set')}
+function openH(i){V=H[i];go('result')}
+let armed=null;
+function arm(k,fn){if(armed===k){armed=null;fn();return}armed=k;render();setTimeout(()=>{if(armed===k){armed=null;if(scr==='home')render()}},3000)}
+function delH(i){const h=H[i];arm('h'+h.id,()=>{if(M&&M.id===h.id&&replay(M).done)M=null;H.splice(i,1);save();render()})}
+function clearH(){arm('all',()=>{if(M&&replay(M).done)M=null;H=[];save();render()})}
+
+function chips(key,opts,cur){return `<div class="row">`+opts.map(([v,l])=>`<button class="chip ${v==cur?'on':''}" onclick="setCfg('${key}','${v}')">${l}</button>`).join('')+`</div>`}
+function setCfg(k,v){D.cfg[k]=isNaN(v)?v:+v;if(D.cfg.cap<D.cfg.pts)D.cfg.cap=D.cfg.pts;save();render()}
+function rSet(){const c=D.cfg;return `<h2>② 試合設定</h2><div class="card">
+ <label>種目</label>${chips('type',[['S','シングルス'],['D','ダブルス']],c.type)}
+ <label>ゲーム数（先取で勝利）</label>${chips('games',[[1,'1ゲーム'],[3,'3ゲーム'],[5,'5ゲーム']],c.games)}
+ <label>ゲームポイント</label>${chips('pts',[[11,'11点'],[15,'15点'],[21,'21点']],c.pts)}
+ <label>打ち切り点数（この点数に先に到達したら2点差なしで勝ち）</label>
+ <input type="number" inputmode="numeric" min="${c.pts}" max="99" value="${c.cap}" onchange="setCap(this.value)">
+ <p class="mu">${c.pts}-${c.pts} で並んだらデュース（2点差）。${c.cap}点で打ち切り。</p>
+ <label>試合名（任意）</label><input type="text" value="${esc(c.title)}" oninput="D.cfg.title=this.value;save()" placeholder="例：練習試合"></div>
+ <div class="nav"><button class="btn" onclick="go('home')">戻る</button><button class="btn pri" onclick="go('team')">次へ</button></div>`}
+function setCap(v){v=Math.max(D.cfg.pts,Math.min(99,+v||D.cfg.pts));D.cfg.cap=v;save();render()}
+
+function pvM(){return{teams:D.teams,cfg:D.cfg,names:D.names,first:D.first,pos:D.pos,leftStart:D.leftStart,events:[]}}
+function swapSide(){D.leftStart=oth(D.leftStart);save();render()}
+function setFirst(t){D.first=t;save();render()}
+function setT(t,v){D.teams[t]=v;save()}
+function setN(t,i,v){D.names[t][i]=v;save()}
+function swapN(t){D.names[t].reverse();save();render()}
+function rTeam(){const d=isD(D.cfg);
+ D.leftStart=D.leftStart==='B'?'B':'A';D.first=D.first==='B'?'B':'A';
+ ['A','B'].forEach(t=>{if(D.pos[t][0]!==0){D.names[t].reverse();D.pos[t]=[0,1]}});   // 位置＝入力欄の並びに正規化
+ const m=pvM(),r=replay(m),L=r.left,R=oth(L);
+ const th=t=>`<div class="th t${t}"><input type="text" maxlength="14" value="${esc(D.teams[t])}" placeholder="チーム${t}" aria-label="チーム${t}の名前" oninput="setT('${t}',this.value)"><button class="fs2 ${D.first===t?'on':''}" onclick="setFirst('${t}')">${D.first===t?'🏸 最初のサーブ':'最初のサーブにする'}</button></div>`;
+ return `<h2>③ 選手・コート設定</h2>
+ <div class="tgr">${th(L)}<button class="sd" onclick="swapSide()" aria-label="コートの左右（サイド）を入れ替え">⇔</button>${th(R)}</div>
+ <div id="pv">${courtHTML(m,r.g,L,true)}</div>
+ <p class="mu" style="text-align:center;margin:8px 0 0">位置をタップして選手名を入力　／　⇔でコート側を入れ替え${d?'　／　↕で左右の選手を入れ替え':''}</p>
+ <div class="nav" style="margin-top:22px"><button class="btn" style="flex:0 0 30%;border-color:transparent;background:none;color:var(--mu)" onclick="go('set')">戻る</button><button class="btn pri" onclick="startMatch()">試合開始</button></div>`}
+function swapGP(t){const r=replay(M),k=r.G.length;M.gp=M.gp||{};const gp=M.gp[k]||{A:[...r.g.pos.A],B:[...r.g.pos.B],ok:false};gp[t].reverse();M.gp[k]=gp;save();render()}
+function startGame(){const r=replay(M),k=r.G.length;M.gp=M.gp||{};const gp=M.gp[k]||{A:[...r.g.pos.A],B:[...r.g.pos.B]};gp.ok=true;M.gp[k]=gp;save();render()}
+function swapPos(t){D.pos[t].reverse();save();render()}
+function startMatch(){M=Object.assign(clone(D),{events:[],id:Date.now(),date:new Date().toLocaleString('ja-JP',{dateStyle:'medium',timeStyle:'short'})});save();go('score')}
+
+const KN=['ラブ','ワン','ツー','スリー','フォー','ファイブ','シックス','セブン','エイト','ナイン','テン','イレブン','トゥエルブ','サーティーン','フォーティーン','フィフティーン','シックスティーン','セブンティーン','エイティーン','ナインティーン','トゥエンティ'];
+const kn=n=>n<=20?KN[n]:n<30?'トゥエンティ'+KN[n-20]:n===30?'サーティ':String(n);
+function umpire(m,r){ // 主審のコール：サーバー側の得点を先に言う
+ const g=r.g,c=m.cfg,L=g.log,e=L[L.length-1],sv=g.sv,ss=g.s[sv],rs=g.s[oth(sv)],hf=Math.ceil(c.pts/2);
+ const eq=ss===rs,say=eq?(ss?kn(ss)+'オール':'ラブオール'):kn(ss)+'・'+kn(rs),num=eq?(ss?ss+'オール':'0オール'):ss+'－'+rs;
+ if(!e)return{say:(r.G.length?`第${r.G.length+1}ゲーム、`:'')+'ラブオール、プレー',num:'0－0'};
+ let pre=e.t!==e.sv?'サービスオーバー、':'';
+ const gp=['A','B'].find(t=>canWin(c,g.s[t],g.s[oth(t)]));
+ if(gp)pre+=(r.w[gp]===r.need-1?'マッチポイント':'ゲームポイント')+'、';
+ let post='';
+ if(g.s[e.t]===hf&&g.s[oth(e.t)]<hf)post='　［インターバル'+(g.chg?'・コートチェンジ':'')+'］';
+ return{say:pre+say+post,num};
+}
+function rScore(){
+ if(!M)return rHome();const r=replay(M);if(r.done){V=M;return rResult()}
+ const U=umpire(M,r),g=r.g,c=M.cfg,L=r.left,R=oth(L),svT=g.sv,sc=g.s[svT]%2,d=isD(c);
+ const svName=nm(M,svT,d?g.pos[svT][sc]:0),rcName=nm(M,oth(svT),d?g.pos[oth(svT)][sc]:0);
+ const badge=t=>{const x=g.s[t],y=g.s[oth(t)];if(canWin(c,x,y))return r.w[t]===r.need-1?'マッチポイント':'ゲームポイント';
+  return(x===y&&x>=c.pts-1&&c.cap>c.pts)?'デュース':''};
+ const side=t=>`<div><div class="tn t${t}">${esc(tn(M,t))}</div><div class="sc t${t}">${g.s[t]}</div><span class="badge" ${badge(t)?'':'style="visibility:hidden"'}>${badge(t)||'-'}</span></div>`;
+ return `<div class="hd"><span>第${r.G.length+1}ゲーム／${r.need}ゲーム先取</span><span>ゲーム ${r.w[L]} - ${r.w[R]}</span></div>
+ <div class="board">${side(L)}<span class="mu">-</span>${side(R)}</div>
+ ${courtHTML(M,g,L)}
+ <div class="call"><span class="mu">🎙 主審のコール</span><br><b>「${esc(U.say)}」</b><div class="mu">${U.num}</div></div>
+ <div class="info" style="min-height:0"><b>サーバー：${esc(svName)}</b>（${sc?'左':'右'}コート）→ レシーバー：${esc(rcName)}${g.chg?'<br><span class="mu">※コートチェンジ済み</span>':''}</div>
+ ${r.pending?`<div class="card"><b>第${r.G.length+1}ゲーム開始前の立ち位置</b><p class="mu">ダブルスは、ゲームの合間にペア内の左右（最初のサーバー／レシーバー）を変更できます。前ゲームの勝者が最初にサーブし、サイドは交代します。0-0は右コートからサーブです。</p>
+ ${['A','B'].map(t=>`<button class="btn" onclick="swapGP('${t}')">⇄ ${esc(tn(M,t))} の左右を入れ替え</button>`).join('')}
+ <button class="btn pri" onclick="startGame()">第${r.G.length+1}ゲーム開始</button></div>`:` <div class="two"><button class="plus ${L}" aria-label="${esc(tn(M,L))}に1点" onclick="pt('${L}')">＋</button><button class="plus ${R}" aria-label="${esc(tn(M,R))}に1点" onclick="pt('${R}')">＋</button></div>`}
+ ${r.pending?'':liveSheet(M,r)}
+ <div class="nav" style="margin-top:12px"><button class="btn" onclick="undo()" ${M.events.length?'':'disabled'}>↩ 取り消し</button><button class="btn" onclick="go('home')">中断（自動保存）</button></div>`;
+}
+function liveSheet(m,r){ // 得点画面：進行中ゲームのスコアシート（画面用）
+ const g=r.g,c=m.cfg,d=isD(c),pi=d?[0,1]:[0],key=t=>t==='A'?'a':'b';
+ const L=g.log,f=L[0]||{sv:g.sv,sp:d?g.pos[g.sv][0]:0,rp:d?g.pos[oth(g.sv)][0]:0};
+ const cols=[{k:'i'}];L.forEach(e=>{cols.push({k:'p',e});if(c.cap>c.pts&&e.a===c.pts-1&&e.b===c.pts-1)cols.push({k:'x'})});
+ const N=Math.max(cols.length+1,30),pad='<td></td>'.repeat(N-cols.length),rows=['A','B'].flatMap(t=>pi.map((i,j)=>({t,i,j}))),RS=rows.length;
+ const tbl=rows.map(({t,i,j},ri)=>{
+  const cells=cols.map(q=>{
+   if(q.k==='i'){const v=f.sv===t&&f.sp===i?'S0':(d?(f.sv!==t&&f.rp===i?'R0':''):(f.sv!==t?'0':''));return `<td class="i ${key(t)}">${v}</td>`}
+   if(q.k==='p')return q.e.t===t&&q.e.np===i?`<td class="${key(t)}">${q.e[key(t)]}</td>`:'<td></td>';
+   return ri?'':`<td class="xs" rowspan="${RS}"></td>`}).join('');
+  return `<tr class="${j?'':'tm'}"><th class="l t${t}"><div class="nc"><span class="nn">${esc(nm(m,t,i))}</span></div></th>${cells}${pad}</tr>`}).join('');
+ return `<div class="card live" style="padding:10px"><div class="gt"><span class="gn">第${r.G.length+1}ゲーム</span><span class="gst">スコアシート（次にサーブする選手の行に記入）</span></div><div class="scroll" data-end="${88+28+16*(cols.length-1)}"><table class="sheet full" style="width:${88+28+16*(N-1)}px">${tbl}</table></div></div>`}
+function pt(t){
+ const p=replay(M);M.events.push(t);const r=replay(M);
+ if(r.done){H=[M,...H.filter(h=>h.id!==M.id)].slice(0,30);V=M;save();return go('result')}
+ save();
+ if(r.G.length>p.G.length){const gm=r.G[r.G.length-1];toast(`ゲーム、${tn(M,gm.w)}　${gm.s[gm.w]}－${gm.s[oth(gm.w)]}（サイド交代）`)}
+ else if(r.g.chg&&!p.g.chg)toast('コートチェンジ！');
+ render();
+}
+function undo(){
+ if(!M||!M.events.length)return;
+ const r0=replay(M),wasDone=r0.done;if(!wasDone&&!r0.g.log.length&&M.gp)delete M.gp[r0.G.length];M.events.pop();
+ if(wasDone)H=H.filter(h=>h.id!==M.id);
+ save();go('score');
+}
+
+function rResult(){
+ const m=V,r=replay(m),isCur=M&&M.id===m.id;
+ return `<h2>⑤ 試合結果</h2><div class="card"><div class="mu" style="text-align:center">${esc(m.cfg.title||'試合')}　${esc(m.date)}</div>
+ <div class="win t${r.win}">🏆 ${esc(tn(m,r.win))} の勝ち</div>
+ <div class="win">${r.w.A} - ${r.w.B}</div>
+ <table><tr><th>ゲーム</th><th class="tA">${esc(tn(m,'A'))}</th><th class="tB">${esc(tn(m,'B'))}</th></tr>
+ ${r.G.map((g,i)=>`<tr><td>第${i+1}</td><td ${g.w==='A'?'style="font-weight:800"':''}>${g.s.A}</td><td ${g.w==='B'?'style="font-weight:800"':''}>${g.s.B}</td></tr>`).join('')}</table></div>
+ <button class="btn pri" onclick="go('sheet')">⑥ スコアシートを見る</button>
+ ${isCur?`<button class="btn" onclick="undo()">↩ 最後の得点を取り消して再開</button>`:''}
+ <button class="btn" onclick="go('home')">ホームへ</button>`}
+
+const circ=(ch,on)=>on?`<svg class="ci" viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="8" y="8" dy=".35em" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${ch}</text></svg>`:ch;
+function rScr(){
+ const m=V,r=replay(m),c=m.cfg,d=isD(c),pi=d?[0,1]:[0],key=t=>t==='A'?'a':'b',W=15;
+ const mk=g=>{const cols=[{k:'i'}];g.log.forEach(e=>{cols.push({k:'p',e});if(c.cap>c.pts&&e.a===c.pts-1&&e.b===c.pts-1)cols.push({k:'x'})});cols.push({k:'f'});return cols};
+ const KF=Math.max(46,...r.G.map(g=>mk(g).length));
+ const rows=['A','B'].flatMap(t=>pi.map((i,j)=>({t,i,j})));
+ const blocks=r.G.map((g,gi)=>{
+  const L=g.log,f=L[0],fr=oth(f.sv),cols=mk(g),pad='<td></td>'.repeat(KF-cols.length),RS=rows.length;
+  const tbl=rows.map(({t,i,j},ri)=>{
+   const cells=cols.map(q=>{
+    if(q.k==='i'){const v=f.sv===t&&f.sp===i?'S0':(d?(f.sv!==t&&f.rp===i?'R0':''):(f.sv!==t?'0':''));return `<td class="i ${key(t)}">${v}</td>`}
+    if(q.k==='p')return q.e.t===t&&q.e.np===i?`<td class="${key(t)}">${q.e[key(t)]}</td>`:'<td></td>';
+    if(ri)return '';
+    if(q.k==='x')return `<td class="xs" rowspan="${RS}"></td>`;
+    return `<td class="fn" rowspan="${RS}"><span class="cr">${g.s.A}-${g.s.B}</span></td>`}).join('');
+   return `<tr class="${j?'':'tm'}"><th class="l t${t}"><div class="nc"><span class="nn">${esc(nm(m,t,i))}</span></div></th>${cells}${pad}</tr>`}).join('');
+  return `<div class="card gm"><div class="gt"><span class="gn">第${gi+1}ゲーム</span><span class="gs">${g.s.A} – ${g.s.B}</span><span class="gw">${esc(tn(m,g.w))} 勝ち</span><span class="gst">開始時　${circ('S',1)}${esc(nm(m,f.sv,f.sp))}（サーバー）${d?`　${circ('R',1)}${esc(nm(m,fr,f.rp))}（レシーバー）`:''}</span></div>
+  <div class="scroll"><table class="sheet full" style="width:${88+28+38+16*(KF-2)}px">${tbl}</table></div></div>`}).join('');
+ return `<div class="noprint hd" style="margin-bottom:8px"><button class="chip" style="flex:none" onclick="go('result')">← 結果</button><button class="chip on" style="flex:none" onclick="window.print()">🖨 PDF印刷</button></div>
+ <h2 class="sh">⑥ スコアシート（${d?'ダブルス':'シングルス'}）</h2>
+ <div class="card hd2"><div class="hi"><b>${esc(c.title||'バドミントン試合')}</b><div class="mu">${esc(m.date)}／${d?'ダブルス':'シングルス'}／${c.games}ゲーム・${c.pts}点・打ち切り${c.cap}点</div><div>L：${esc(tn(m,m.leftStart))}　／　R：${esc(tn(m,oth(m.leftStart)))}　<span class="mu">（開始時の左右）</span></div><div>🏆 ${esc(tn(m,r.win))} の勝ち</div></div>
+ <table class="mini"><tr><th></th>${r.G.map((_,i)=>`<th>第${i+1}</th>`).join('')}<th>計</th></tr>${['A','B'].map(t=>`<tr><th class="t${t}">${esc(tn(m,t))}</th>${r.G.map(g=>`<td ${g.w===t?'style="font-weight:800"':''}>${g.s[t]}</td>`).join('')}<td><b class="${t===r.win?'cr':''}">${r.w[t]}</b></td></tr>`).join('')}</table>
+ <div class="sg"><span>開始　　：　　終了　　：　　シャトル　　個</span><span>主審署名</span><span>レフェリー署名</span></div></div>
+ ${blocks}
+ <p class="mu">見方（BWF公式スコアシート形式）：1ラリー＝1列。得点したチームの新スコアを、<b>次にサーブする選手の行</b>に記入（シングルスは得点者の行）。最初の列の「S0」は最初のサーバー、「R0」は最初のレシーバー（ダブルス）。20-オール（デュース突入）時は斜線の列を入れ、ゲーム終了時は最終スコアを丸囲みで記録。</p>
+ <p class="mu noprint">「PDF印刷」→ 送信先「PDFに保存」でPDFになります。</p>`}
+
+function rPaper(){
+ const m=V,r=replay(m),c=m.cfg,d=isD(c),pi=d?[0,1]:[0],key=t=>t==='A'?'a':'b',KJ='一二三四五';
+ const RS=pi.length*2,C1=43,C2=40,rows=['A','B'].flatMap(t=>pi.map((i,j)=>({t,i,j})));
+ const block=gi=>{
+  const g=r.G[gi],L=g?g.log:[],f=L[0],cols=[];
+  if(g){cols.push({k:'i'});L.forEach(e=>{cols.push({k:'p',e});if(c.cap>c.pts&&e.a===c.pts-1&&e.b===c.pts-1)cols.push({k:'x'})})}
+  const cell=(q,t,i,first)=>{
+   if(!q)return '<td></td>';
+   if(q.k==='x')return first?`<td class="xs" rowspan="${pi.length*2}"></td>`:'';
+   if(q.k==='i'){const v=(f.sv===t&&f.sp===i)||(d?(f.sv!==t&&f.rp===i):f.sv!==t)?'0':'';return `<td class="${key(t)}">${v}</td>`}
+   return q.e.t===t&&q.e.np===i?`<td class="${key(t)}">${q.e[key(t)]}</td>`:'<td></td>'};
+  const cls=(ri,j,set)=>[ri===0?'r0':'',ri===RS-1?'rl':'',j===0&&ri?'tm':''].join(' ');
+  const s1=rows.map(({t,i,j},ri)=>`<tr class="${cls(ri,j)}">${ri===0?`<td class="gl" rowspan="${RS}">第${KJ[gi]}ゲーム</td>`:''}<td class="nm">${esc(nm(m,t,i))}</td><td class="ds">${g?(f.sv===t&&f.sp===i?'S':(d&&f.sv!==t&&f.rp===i?'R':'')):''}</td>${Array.from({length:C1},(_,k)=>cell(cols[k],t,i,ri===0)).join('')}</tr>`).join('');
+  const s2=rows.map(({t,i,j},ri)=>`<tr class="${cls(ri,j)}"><td class="nb" colspan="3"></td>${Array.from({length:C2},(_,k)=>cell(cols[C1+k],t,i,ri===0)).join('')}${j===0?`<td class="bx ${t==='A'?'ba':'bb'}" colspan="3" rowspan="${pi.length}">${g?g.s[t]:''}</td>`:''}</tr>`).join('');
+  return `<table class="gb ${d?'':'sg1'}"><colgroup><col class="c1"><col class="c2"><col class="c3">${'<col>'.repeat(C1)}</colgroup>${s1}${s2}</table>`};
+ const side=t=>`<td class="ng">${t==='A'?(m.leftStart==='A'?'L':'R'):(m.leftStart==='B'?'L':'R')}</td>`;
+ const nmc=t=>{const tm=(m.teams[t]||'').trim(),rr=[`<div>${esc(tm)}</div>`,...pi.map(i=>`<div class="pn">${esc(nm(m,t,i))}</div>`)];while(rr.length<3)rr.push('<div></div>');return `<td class="hn"><div class="hnw">${rr.join('')}</div></td>`};
+ const sl=Array.from({length:c.games},(_,i)=>{const g=r.G[i];return `<div class="sl"><span>${g?g.s.A:''}</span><span>－</span><span>${g?g.s.B:''}</span></div>`}).join('');
+ const ln=(l,v)=>`<div class="ln"><span>${l}</span><u>${v||''}</u></div>`;
+ return `<div class="scroll"><div class="pp">
+  <div class="pt">ス　コ　ア　シ　ー　ト</div>
+  <div class="ph"><div class="pi">${ln('大会名称：',esc(c.title))}${ln('開催日付：',esc((m.date||'').split(' ')[0]))}${ln('開催場所：')}${ln('コート番号：')}</div>
+   <table class="hb"><colgroup><col style="width:42px"><col style="width:189px"><col style="width:189px"><col style="width:189px"><col style="width:42px"></colgroup><tr><th colspan="2">選 手 名 ・ 所 属</th><th>ス コ ア</th><th colspan="2">選 手 名 ・ 所 属</th></tr>
+   <tr class="hr1">${side('A')}${nmc('A')}<td class="hs"><div class="sc3"><b class="wn">${r.w.A}</b><div class="sls">${sl}</div><b class="wn">${r.w.B}</b></div></td>${nmc('B')}${side('B')}</tr></table>
+   <div class="pi">${ln('種　　目：',d?'ダブルス':'シングルス')}${ln('開始時刻：')}${ln('終了時刻：')}${ln('主　　審：')}</div></div>
+  ${Array.from({length:c.games},(_,gi)=>block(gi)).join('')}
+  <div class="sgn"><span>勝者署名</span><span>主審署名</span><span>レフェリー署名</span></div>
+  <div class="lg">（凡例）　W:警告　F：フォルト　D：失格　S：中断　I：ケガ　R:棄権　レ：レフェリー</div>
+ </div></div>`}
+function rSheet(){return `<div class="scr">${rScr()}</div><div class="pap">${rPaper()}</div>`}
+load();render();
+</script></body></html>
