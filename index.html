@@ -260,6 +260,19 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
  html.wk .gb td{font-size:10px}html.wk .gb td.nm,html.wk .gb td.ds{font-size:10px}html.wk .gb td.bx{font-size:16px}
  html.wk .hb td.hn,html.wk .hnw div{font-size:14px}html.wk .sl span{font-size:13px}html.wk .sc3 .wn{font-size:26px}html.wk .hb td.ng{font-size:24px}
 }
+
+/* v8: Safari横向き（高さが足りない）でも1ページに収める：行・見出しを低く */
+@media print{
+ html.wk .pp{--rh:14px}
+ html.wk .pt{margin:0 0 6px;font-size:15pt}
+ html.wk .ph{margin-bottom:6px}
+ html.wk .pi .ln{height:15px}
+ html.wk .hb .hr1,html.wk .hnw,html.wk .sc3{height:78px}
+ html.wk .sc3 .sls{height:78px}
+ html.wk .hb th{height:15px}
+ html.wk .gb{margin-top:5px}
+ html.wk .sgn{margin-top:12px}html.wk .lg{margin-top:4px}
+}
 </style></head><body>
 <main id="app"></main><div id="toast"></div>
 <script>
