@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
+<meta name="theme-color" content="#f3f4f5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>バドミントン スコアラー</title>
 <style>
-:root{--bg:#f1f4f2;--card:#fff;--tx:#12201a;--mu:#62746b;--bd:#d9e1dc;--court:#1d7a4f;--A:#1d5fd1;--B:#d6336c;--sv:#f5a524;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#17211c;--tx:#e6efe9;--mu:#8ea397;--bd:#2a3a32;--court:#145a3a;--A:#6aa2ff;--B:#ff7aa8}}
-:root[data-theme="dark"]{--bg:#0e1512;--card:#17211c;--tx:#e6efe9;--mu:#8ea397;--bd:#2a3a32;--court:#145a3a;--A:#6aa2ff;--B:#ff7aa8}
+:root{--bg:#f3f4f5;--card:#fafbfc;--tx:#565869;--mu:#70738a;--bd:#dedfe0;--court:#258f49;--A:#0a90d4;--B:#e451ac;--sv:#f5a524;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;line-height:1.5}
@@ -31,9 +30,9 @@ input[type=text],input[type=number]{width:100%;padding:12px;border-radius:10px;b
 .cw svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cb{fill:var(--court)}.cl{stroke:#fff;stroke-width:7;fill:none}.cn{stroke:#fff;stroke-width:12;stroke-dasharray:22 14;fill:none}.ar{stroke:#ffe27a;stroke-width:9;stroke-dasharray:26 16;fill:none}.hs{fill:var(--sv);opacity:.9}.hr{fill:#fff;opacity:.3}
 .pl{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:2px;overflow:hidden}
-.pl b{font-size:14px;line-height:1.15;word-break:break-all;text-shadow:0 1px 2px #0007}
+.pl b{font-size:clamp(18px,5vw,26px);line-height:1.15;word-break:break-all;text-shadow:0 1px 2px #0007}
 .pl small{position:absolute;top:2px;left:4px;font-size:10px;opacity:.85}
-.pl i{font-style:normal;font-size:10px;font-weight:700}
+.pl i{font-style:normal;font-size:12px;font-weight:700}
 .pl.srv{color:#2a1a00}.pl.srv b{text-shadow:none}
 .tgr{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:6px 0 10px}
 .sd{width:34px;height:34px;margin-top:2px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);color:var(--mu);font-size:16px;padding:0}
@@ -53,7 +52,7 @@ input[type=text],input[type=number]{width:100%;padding:12px;border-radius:10px;b
 .board .tn{font-weight:700;font-size:14px;overflow-wrap:anywhere}
 .badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:var(--sv);color:#2a1a00;font-size:11px;font-weight:700;min-height:20px}
 .call{text-align:center;margin:8px 0 2px;padding:5px 10px;border-radius:12px;background:var(--card);border:2px solid var(--sv)}
-.call b{font-size:16px;line-height:1.3}.call .mu{font-size:11px;line-height:1.3}
+.call b{font-size:15px;line-height:1.3}.call .mu{font-size:11px;line-height:1.3}
 .info{text-align:center;font-size:13px;margin:4px 0;min-height:0}
 .plus{height:clamp(56px,9vh,84px);border-radius:14px;border:0;color:#fff;font-size:clamp(36px,6vh,52px);line-height:1;font-weight:800;width:100%}
 .plus.A{background:var(--A)}.plus.B{background:var(--B)}
@@ -273,8 +272,96 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
  html.wk .gb{margin-top:5px}
  html.wk .sgn{margin-top:12px}html.wk .lg{margin-top:4px}
 }
+
+/* ===== ダークモード（Dracula配色）：html.dk のとき画面のみ。印刷は常にライト ===== */
+@media screen{
+html.dk{color-scheme:dark}
+html.dk:root{--bg:#282a36;--card:#343746;--tx:#f8f8f2;--mu:#9aa5ce;--bd:#4a4e63;--A:#8be9fd;--B:#ff79c6;--court:#2f5d4a;--sv:#ffb86c}
+html.dk .board .sc{font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-weight:600}
+html.dk .badge{background:transparent;color:#ffb86c;border:1px solid #ffb86c}
+html.dk .cw{border:1px solid var(--bd);border-radius:12px}
+.call,html.dk .call{background:var(--card);border:0;border-left:4px solid var(--sv);border-radius:8px;text-align:left}
+html.dk .plus{border-radius:14px;color:#282a36;font-weight:700}
+html.dk .card,html.dk .btn{border-radius:12px}
+html.dk .btn.pri,html.dk .chip.on{background:#bd93f9;border-color:#bd93f9;color:#282a36}
+html.dk .scroll{scrollbar-color:#4a4e63 #343746}
+html.dk #toast{background:#44475a;color:#f8f8f2}
+html.dk .hist{background:var(--card)}
+html.dk .clr.on,html.dk .del.on{background:#ff5555;color:#282a36}
+html.dk .cl{stroke:#f8f8f2}
+html.dk .ar{stroke:#f1fa8c}html.dk marker path{fill:#f1fa8c}
+}
+
+/* テーマ切り替え（月／太陽）ボタン */
+#themeBtn{position:absolute;top:12px;right:calc(max(0px,(100vw - 560px)/2) + 16px);width:56px;height:30px;padding:0;border-radius:15px;border:2px solid #5ab4e6;background:#bfe6fa;overflow:hidden;z-index:5;cursor:pointer;transition:background-color .4s,border-color .4s}
+#themeBtn i{position:absolute;display:block}
+#themeBtn .tk{top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#f7e46b;box-shadow:0 0 0 2px #f2c94c inset;transition:transform .4s cubic-bezier(.6,-.2,.3,1.2),background-color .4s,box-shadow .4s}
+#themeBtn .tk b{position:absolute;border-radius:50%;background:#d9d6ae;opacity:0;transition:opacity .3s}
+#themeBtn .tk b:nth-child(1){width:6px;height:6px;left:11px;top:4px}
+#themeBtn .tk b:nth-child(2){width:4px;height:4px;left:5px;top:12px}
+#themeBtn .tk b:nth-child(3){width:3px;height:3px;left:13px;top:14px}
+#themeBtn .tc{left:26px;top:13px;width:16px;height:7px;border-radius:7px;background:#fff;box-shadow:-4px -4px 0 -1px #fff,3px -5px 0 0 #fff;transition:transform .4s,opacity .3s}
+#themeBtn .ts{left:8px;top:6px;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;box-shadow:12px 6px 0 0 #fff,22px -1px 0 0 #fff,6px 14px 0 0 #fff,17px 15px 0 0 #fff;transform:translateY(-6px);transition:opacity .4s,transform .4s}
+html.dk #themeBtn{background:#44475a;border-color:#6272a4}
+html.dk #themeBtn .tk{transform:translateX(26px);background:#f1efc9;box-shadow:0 0 0 2px #d6d3a0 inset}
+html.dk #themeBtn .tk b{opacity:1}
+html.dk #themeBtn .tc{transform:translateX(-18px);opacity:0}
+html.dk #themeBtn .ts{opacity:1;transform:none}
+#themeBtn:focus-visible{outline:2px solid var(--A);outline-offset:2px}
+html:not(.nh) #app>:first-child{padding-right:66px}
+html.nh #themeBtn{display:none}
+body,.card,.btn,.chip,.call,.cw{transition:background-color .2s,color .2s,border-color .2s}
+@media print{#themeBtn{display:none!important}#app>:first-child{padding-right:0}}
+/* ボタン形状のメリハリ */
+@media screen{
+/* ドット風ボタン: button=奥行き(左下) / ::after=本体(枠+面) */
+:is(html,html.dk) .plus{--top:var(--A);--px:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));--face:color-mix(in srgb,var(--top) 13%,#fff);
+ position:relative;display:block;width:100%;height:clamp(52px,8vh,66px);margin:6px 0 8px;padding:0;border:0;font-size:0;border-radius:0;
+ background:color-mix(in srgb,var(--top) 62%,#000);clip-path:var(--px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(html,html.dk) .plus.A{--top:var(--A)}
+:is(html,html.dk) .plus.B{--top:var(--B)}
+html.dk .plus{--face:color-mix(in srgb,var(--top) 26%,#242632)}
+.plus::after{content:"+";position:absolute;left:6px;right:0;top:0;bottom:7px;box-sizing:border-box;border:4px solid var(--top);background:var(--face);clip-path:var(--px);
+ display:flex;align-items:center;justify-content:center;font:900 34px/1 'Courier New',monospace;color:var(--top);transition:transform .08s}
+@media(hover:hover){.plus:hover::after{transform:translate(-2px,3px)}}
+.plus:active::after,.plus.dn::after{transform:translate(-6px,7px)}
+.nav{align-items:center;justify-content:space-between;gap:12px}
+.nav .btn:not(.pri){display:inline-block;width:auto;flex:none;margin:8px 0;padding:10px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--A);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nav .btn:not(.pri):last-child{color:var(--mu);font-weight:600}
+.nav .btn.pri{flex:1}
+.nav .btn:not(.pri):disabled{opacity:.4;text-decoration:none;cursor:default}
+}
+/* ドット風 チップ／主要ボタン */
+@media screen{
+.chip,.btn.pri{--st:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));position:relative;isolation:isolate;border:0;border-radius:0;clip-path:var(--st);cursor:pointer;transition:transform .08s}
+.chip{background:var(--bd);color:var(--tx)}
+.chip::before{content:"";position:absolute;inset:3px;z-index:-1;background:var(--card);clip-path:var(--st)}
+.chip.on{background:color-mix(in srgb,var(--court) 60%,#000);color:#fff}
+.chip.on::before{background:var(--court);inset:3px 3px 6px}
+.chip:active{transform:translateY(2px)}
+.btn.pri{background:color-mix(in srgb,var(--court) 60%,#000);color:#fff;font-size:17px;padding:16px 14px}
+.btn.pri::before{content:"";position:absolute;inset:0 0 6px;z-index:-1;background:var(--court);clip-path:var(--st);transition:inset .08s}
+.btn.pri:active::before{inset:5px 0 1px}
+html.dk .chip.on,html.dk .btn.pri{background:#7a5bb5;border-color:transparent;color:#282a36}
+html.dk .chip.on::before,html.dk .btn.pri::before{background:#bd93f9}
+html.dk .chip.on{color:#282a36}
+}
+/* 吹き出し（ドット風） */
+@media screen{
+:is(html,html.dk) .call{position:relative;isolation:isolate;border:0;border-radius:0;background:transparent;text-align:center;margin:8px 0 4px;padding:6px 12px 20px}
+.call::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--A);clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 16px),calc(100% - 4px) calc(100% - 16px),calc(100% - 4px) calc(100% - 12px),calc(100% - 16px) calc(100% - 12px),calc(100% - 16px) 100%,calc(100% - 24px) 100%,calc(100% - 24px) calc(100% - 4px),calc(100% - 28px) calc(100% - 4px),calc(100% - 28px) calc(100% - 8px),calc(100% - 32px) calc(100% - 8px),calc(100% - 32px) calc(100% - 12px),4px calc(100% - 12px),4px calc(100% - 16px),0 calc(100% - 16px))}
+.call::after{content:"";position:absolute;inset:3px 3px 15px;z-index:-1;background:var(--card);clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+}
+/* ドット風 入力欄 */
+@media screen{
+input[type=text],input[type=number]{border:3px solid var(--mu);border-radius:0;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));padding:11px 12px;box-shadow:inset 0 3px 0 rgba(0,0,0,.07);outline:0}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--A);background:var(--card)}
+.pl input[type=text]{border:0;border-bottom:1.5px solid #fff8;clip-path:none;box-shadow:none;padding:3px 0}
+}
+.shl{vertical-align:-5px;margin-right:10px}.shl .o{fill:#000}.shl .y{fill:#fff7c2}.shl .w{fill:#fff}.shl .g{fill:#d9d9e6}
+html.dk .shl{filter:drop-shadow(1px 0 0 #f8f8f2) drop-shadow(-1px 0 0 #f8f8f2) drop-shadow(0 1px 0 #f8f8f2) drop-shadow(0 -1px 0 #f8f8f2)}
 </style></head><body>
-<main id="app"></main><div id="toast"></div>
+<main id="app"></main><button id="themeBtn" type="button" onclick="toggleTheme()"><i class="ts"></i><i class="tc"></i><i class="tk"><b></b><b></b><b></b></i></button><div id="toast"></div>
 <script>
 const $=q=>document.querySelector(q),K='bm_scorer_v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -315,8 +402,8 @@ const canWin=(c,x,y)=>(x+1>=c.pts&&x+1-y>=2)||x+1>=c.cap;
 
 /* ===== 画面 ===== */
 function go(s){scr=s;render();window.scrollTo(0,0)}
-function render(){$('#app').innerHTML=({home:rHome,set:rSet,team:rTeam,score:rScore,result:rResult,sheet:rSheet})[scr]();const e=document.querySelector('.live .scroll');if(e)e.scrollLeft=Math.max(0,+e.dataset.end-e.clientWidth+24)}
-function courtHTML(m,g,left,edit){ // 実寸 13.40m×6.10m（ダブルス）の比率。単位は10cm
+function render(){$('#app').innerHTML=({home:rHome,set:rSet,team:rTeam,score:rScore,result:rResult,sheet:rSheet})[scr]();document.documentElement.classList.toggle('nh',scr!=='home');const e=document.querySelector('.live .scroll');if(e)e.scrollLeft=Math.max(0,+e.dataset.end-e.clientWidth+24)}
+function courtHTML(m,g,left,edit,swf){ // 実寸 13.40m×6.10m（ダブルス）の比率。単位は10cm
  const d=isD(m.cfg),svT=g.sv,rc=oth(svT),sc=g.s[svT]%2;let hl='',lab='',cs,cr;
  [left,oth(left)].forEach((t,si)=>{const isL=si===0;
   [0,1].forEach(ci=>{ // 0=右 1=左（各チームから見て）
@@ -329,7 +416,7 @@ function courtHTML(m,g,left,edit){ // 実寸 13.40m×6.10m（ダブルス）の�
    if(edit&&has)lab+=`<div class="pl ${S?'srv':''}" style="${pos}"><small>${ci?'左':'右'}</small><input type="text" maxlength="12" value="${esc(m.names[t][idx])}" placeholder="選手名" aria-label="チーム${t} ${ci?'左':'右'}コートの選手名" oninput="setN('${t}',${idx},this.value)">${tag}</div>`;
    else if(p)lab+=`<div class="pl ${S?'srv':''}" style="${pos}"><small>${ci?'左':'右'}</small><b>${esc(p)}</b>${tag}</div>`;
   });
-  if(edit&&d)lab+=`<button class="sw" style="left:${(isL?274:1066)/13.4}%" onclick="swapN('${t}')" aria-label="チーム${t}の左右を入れ替え">↕</button>`;
+  if(d&&(edit||swf))lab+=`<button class="sw" style="left:${(isL?274:1066)/13.4}%" onclick="${swf||'swapN'}('${t}')" aria-label="チーム${t}の左右を入れ替え">↕</button>`;
  });
  let ar='';
  if(cs&&cr){const dx=cr[0]-cs[0],dy=cr[1]-cs[1],n=Math.hypot(dx,dy),u=[dx/n,dy/n],a=[cs[0]+u[0]*130,cs[1]+u[1]*130],b=[cr[0]-u[0]*130,cr[1]-u[1]*130];
@@ -339,11 +426,17 @@ function courtHTML(m,g,left,edit){ // 実寸 13.40m×6.10m（ダブルス）の�
 
 function rHome(){
  const live=M&&!replay(M).done;
- return `<h1>🏸 バドミントン スコアラー</h1><p class="mu">＋を押すだけで、サーブ順・左右位置・ゲーム判定を自動で管理します。</p>
+ return `<h1><svg class="shl" viewBox="0 0 15 11" width="38" height="28" shape-rendering="crispEdges" aria-hidden="true"><path class="o" d="M1 0h13v1h-13zM1 1h1v1h-1zM5 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM4 6h2v1h-2zM9 6h2v1h-2zM5 7h2v1h-2zM8 7h2v1h-2zM4 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM5 10h5v1h-5z"/><path class="y" d="M2 1h3v1h-3zM6 1h3v1h-3zM10 1h3v1h-3zM3 2h2v1h-2zM6 2h3v1h-3zM10 2h2v1h-2zM3 3h2v1h-2zM6 3h3v1h-3zM10 3h2v1h-2zM4 4h1v1h-1zM6 4h3v1h-3zM10 4h1v1h-1zM4 5h1v1h-1zM6 5h3v1h-3zM10 5h1v1h-1zM6 6h3v1h-3zM7 7h1v1h-1z"/><path class="w" d="M5 8h5v1h-5zM5 9h5v1h-5z"/></svg>バドミントン スコアラー</h1><p class="mu">＋を押すだけで、サーブ順・左右位置・ゲーム判定を自動で管理します。</p>
  <button class="btn pri" onclick="newMatch()">新しい試合</button>
  ${live?`<button class="btn" onclick="go('score')">試合を続ける（${esc(tn(M,'A'))} vs ${esc(tn(M,'B'))}）</button>`:''}
  ${H.length?`<div class="hh"><h2>試合履歴</h2><button class="clr ${armed==='all'?'on':''}" onclick="clearH()">${armed==='all'?'本当に全消去？':'🗑 全消去'}</button></div>`+H.map((h,i)=>{const r=replay(h),a=armed==='h'+h.id;return `<div class="hrow"><button class="hist" onclick="openH(${i})"><b>${esc(h.cfg.title||'試合')}</b> <span class="mu">${esc(h.date)}</span><br><span class="tA">${esc(tn(h,'A'))}</span> ${r.w.A}-${r.w.B} <span class="tB">${esc(tn(h,'B'))}</span></span></button><button class="del ${a?'on':''}" onclick="delH(${i})" aria-label="この履歴を削除">${a?'削除する？':'🗑'}</button></div>`}).join(''):''}`;
 }
+
+const SUN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function themePref(){try{return localStorage.getItem('bm_theme')||'auto'}catch(e){return 'auto'}}
+function applyTheme(){const e=document.documentElement;if(!e||!e.classList)return;const p=themePref(),d=p==='dark'||(p==='auto'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);e.classList.toggle('dk',d);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#282a36':'#f3f4f5';const b=document.querySelector('#themeBtn');if(b){b.setAttribute('aria-label',d?'ライトモードに切り替え':'ダークモードに切り替え');b.title=d?'ライトモードに切り替え':'ダークモードに切り替え'}}
+function toggleTheme(){setTheme(document.documentElement.classList.contains('dk')?'light':'dark')}
+function setTheme(p){try{localStorage.setItem('bm_theme',p)}catch(e){}applyTheme()}
 function newMatch(){go('set')}
 function openH(i){V=H[i];go('result')}
 let armed=null;
@@ -407,11 +500,10 @@ function rScore(){
  const side=t=>`<div><div class="tn t${t}">${esc(tn(M,t))}</div><div class="sc t${t}">${g.s[t]}</div><span class="badge" ${badge(t)?'':'style="visibility:hidden"'}>${badge(t)||'-'}</span></div>`;
  return `<div class="hd"><span>第${r.G.length+1}ゲーム／${r.need}ゲーム先取</span><span>ゲーム ${r.w[L]} - ${r.w[R]}</span></div>
  <div class="board">${side(L)}<span class="mu">-</span>${side(R)}</div>
- ${courtHTML(M,g,L)}
- <div class="call"><span class="mu">🎙 主審のコール</span><br><b>「${esc(U.say)}」</b><div class="mu">${U.num}</div></div>
- <div class="info" style="min-height:0"><b>サーバー：${esc(svName)}</b>（${sc?'左':'右'}コート）→ レシーバー：${esc(rcName)}${g.chg?'<br><span class="mu">※コートチェンジ済み</span>':''}</div>
- ${r.pending?`<div class="card"><b>第${r.G.length+1}ゲーム開始前の立ち位置</b><p class="mu">ダブルスは、ゲームの合間にペア内の左右（最初のサーバー／レシーバー）を変更できます。前ゲームの勝者が最初にサーブし、サイドは交代します。0-0は右コートからサーブです。</p>
- ${['A','B'].map(t=>`<button class="btn" onclick="swapGP('${t}')">⇄ ${esc(tn(M,t))} の左右を入れ替え</button>`).join('')}
+ ${courtHTML(M,g,L,false,r.pending&&d?'swapGP':'')}
+ <div class="call"><b>「${esc(U.say)}」</b></div>
+
+ ${r.pending?`<div class="card"><b>第${r.G.length+1}ゲーム開始前の立ち位置</b><p class="mu">前ゲームの勝者が最初にサーブし、サイドは交代します。0-0は右コートからサーブです。${d?'<br>コート上の ↕ で、ペア内の左右（最初のサーバー／レシーバー）を入れ替えできます。':''}</p>
  <button class="btn pri" onclick="startGame()">第${r.G.length+1}ゲーム開始</button></div>`:` <div class="two"><button class="plus ${L}" aria-label="${esc(tn(M,L))}に1点" onclick="pt('${L}')">＋</button><button class="plus ${R}" aria-label="${esc(tn(M,R))}に1点" onclick="pt('${R}')">＋</button></div>`}
  ${r.pending?'':liveSheet(M,r)}
  <div class="nav" style="margin-top:12px"><button class="btn" onclick="undo()" ${M.events.length?'':'disabled'}>↩ 取り消し</button><button class="btn" onclick="go('home')">中断（自動保存）</button></div>`;
@@ -512,5 +604,10 @@ function rPaper(){
  </div></div>`}
 function rSheet(){return `<div class="scr">${rScr()}</div><div class="pap" style="--ph:${190+152*V.cfg.games+70}px">${rPaper()}</div>`}
 {const u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/Safari/.test(u)&&!/Chrome|Chromium|Edg|Android/.test(u);if(ios||saf)document.documentElement.classList.add('wk')}
+applyTheme();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyTheme)}catch(e){}
 load();render();
+(function(){var t;document.addEventListener('touchstart',function(){},{passive:true});
+function dn(e){var b=e.target.closest&&e.target.closest('.plus');if(b){clearTimeout(t);b.classList.add('dn')}}
+function up(){t=setTimeout(function(){document.querySelectorAll('.plus.dn').forEach(function(b){b.classList.remove('dn')})},160)}
+document.addEventListener('pointerdown',dn);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})();
 </script></body></html>
