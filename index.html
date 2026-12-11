@@ -140,7 +140,7 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
 .hb td.hn{}.hb td.hn b{font-size:14px}.hb td.hn span{font-size:11px;color:var(--mu)}
 .hb td.hs{border-left:1px solid var(--tx);border-right:1px solid var(--tx);padding:0;vertical-align:top}.sls{display:flex;flex-direction:column;height:98px}
 .sl{display:grid;grid-template-columns:22% 56% 22%;align-items:center;flex:1}
-.sl b{font-size:15px;font-variant-numeric:tabular-nums}.sl i{font-style:normal;border-left:1px dotted var(--tx);border-right:1px dotted var(--tx);align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.sl b{font-size:15px;font-variant-numeric:tabular-nums}.sl i{font-style:normal;border-left:1px solid #a8a8a8;border-right:1px solid #a8a8a8;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--mu)}
 .gb{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;break-inside:avoid}
 .gb col.c1{width:1.8%}.gb col.c2{width:9.2%}.gb col.c3{width:2.9%}
 .gb td{border:1px solid var(--mu);padding:0;height:var(--rh);text-align:center;font-size:11px;font-weight:700;overflow:hidden;line-height:1;font-variant-numeric:tabular-nums}
@@ -170,10 +170,10 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
  .hb th{font-size:7.5pt}.hb td.hn b{font-size:10pt}.hb td.hn span{font-size:8pt}.sl b{font-size:10pt}.hb td.ng{font-size:10pt}
  .gb{margin-top:2.5mm}.gb td{font-size:8pt}.gb td.nm{font-size:9pt}.gb td.gl{font-size:7.5pt}.gb td.bx{font-size:12pt}
  .gb td.xs{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .gb td{border:1px dotted #000}
+ .gb td{border:1px solid #a8a8a8}
  .gb td.nb{border:0;border-right:2px solid #000}
  .gb tr.r0 td:not(.nb){border-top:2px solid #000}.gb tr.rl td:not(.nb){border-bottom:2px solid #000}.gb tr.rl td.nb{border-bottom:0}
- .gb tr.tm td:not(.nb):not(.xs){border-top:1px dotted #000}
+ .gb tr.tm td:not(.nb):not(.xs){border-top:1px solid #a8a8a8}
  .gb tr td:last-child{border-right:2px solid #000}
  .gb td.gl,.gb td.bx{border:2px solid #000}.gb td.ds{border-right:2px solid #000}
  .gb{width:1051px;border-collapse:collapse}
@@ -189,11 +189,11 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
 .hb td.ng{font-size:28px;font-weight:400}
 .hb td.hn{padding:0;vertical-align:top;text-align:left}
 .hnw{display:flex;flex-direction:column;height:98px}
-.hnw div{flex:1;display:flex;align-items:center;justify-content:center;border-bottom:1px dotted var(--tx);font-size:17px;line-height:1;overflow:hidden;white-space:nowrap}
+.hnw div{flex:1;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #a8a8a8;font-size:17px;line-height:1;overflow:hidden;white-space:nowrap}
 .hnw div:last-child{border-bottom:0}.hnw div.pn{justify-content:flex-start;padding-left:6px}
 .sc3{display:grid;grid-template-columns:22% 56% 22%;height:98px}
 .sc3 .wn{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:400}
-.sc3 .sls{border-left:1px dotted var(--tx);border-right:1px dotted var(--tx)}
+.sc3 .sls{border-left:1px solid #a8a8a8;border-right:1px solid #a8a8a8}
 .sl{display:grid;grid-template-columns:1fr 24% 1fr;text-align:center;align-items:center;flex:1}.sl span{font-size:15px}
 .gb td{font-weight:400;font-size:12px}.gb td.nm{font-weight:400;font-size:12px}
 .gb td.ds{font-size:12px;font-weight:400;color:var(--tx)}
@@ -202,26 +202,26 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
 
 /* v3: 視認性 */
 @media print{
- .gb td{border:1px dotted #9a9a9a;font-size:13px;font-weight:500;color:#000;vertical-align:middle;line-height:1.1}
+ .gb td{border:1px solid #c8c8c8;font-size:13px;font-weight:500;color:#000;vertical-align:middle;line-height:1.1}
  .gb td.a,.gb td.b{color:#000;font-weight:500}
  .gb td.nm,.gb td.ds{font-size:12.5px;font-weight:500}
  .gb td.nm{border-color:#9a9a9a}
- .gb tr.tm td:not(.nb):not(.xs){border-top:1px dotted #9a9a9a}
+ .gb tr.tm td:not(.nb):not(.xs){border-top:1px solid #c8c8c8}
  .gb tr.r0 td:not(.nb){border-top:2px solid #000}.gb tr.rl td:not(.nb){border-bottom:2px solid #000}
  .gb tr td:last-child{border-right:2px solid #000}
  .gb td.gl,.gb td.bx{border:2px solid #000}.gb td.ds{border-right:2px solid #000}
  .gb td.nb{border:0;border-right:2px solid #000}.gb tr.rl td.nb{border-bottom:0}
  .gb td.xs{border-top:0;border-bottom:0}
- .hnw div{border-bottom:1px dotted #9a9a9a}.sc3 .sls{border-left:1px dotted #9a9a9a;border-right:1px dotted #9a9a9a}
+ .hnw div{border-bottom:1px solid #c8c8c8}.sc3 .sls{border-left:1px solid #c8c8c8;border-right:1px solid #c8c8c8}
  .hb td.hs{border-color:#000}
 }
 
 /* v4: Excel見本(罫線)に合わせる  hair=薄い点線 / thin=実線1px / medium=2px / double */
 @media print{
  .pp{font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
- .gb td{border:1px dotted #8c8c8c}
+ .gb td{border:1px solid #c8c8c8}
  .gb td.nm{border-left:1px solid #000;border-right:1px solid #000}
- .gb td.ds{border-left:1px solid #000;border-right:1px dotted #8c8c8c}
+ .gb td.ds{border-left:1px solid #000;border-right:1px solid #c8c8c8}
  .gb td.ds+td,.gb td.nb+td{border-left:3px double #000}
  .gb td.nb{border:0!important}
  .gb tr.tm td:not(.nb):not(.xs){border-top:1px solid #000}
@@ -230,10 +230,22 @@ th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center}
  .gb td.gl{border:2px solid #000;border-right:1px solid #000}
  .gb td.bx{border:2px solid #000;border-left:3px double #000;font-weight:700;font-size:22px}
  .gb td.ba{border-bottom:1px solid #000}.gb td.bb{border-top:1px solid #000}
- .hnw div{border-bottom:1px dotted #8c8c8c}.hnw div:nth-child(2){border-bottom:1px dotted #333}
+ .hnw div{border-bottom:1px solid #c8c8c8}.hnw div:nth-child(2){border-bottom:1px solid #a8a8a8}
  .hnw div:last-child{border-bottom:0}
- .sc3 .sls{border-left:1px dotted #333;border-right:1px dotted #333}
+ .sc3 .sls{border-left:1px solid #a8a8a8;border-right:1px solid #a8a8a8}
  .hb td.ng{font-weight:700;font-size:32px}.sc3 .wn{font-size:34px}.hnw div{font-size:19px}.sl span{font-size:18px}
+}
+
+/* v5: チーム間の区切りは黒の太め実線 */
+@media print{
+ .gb tr.tm td:not(.nb):not(.xs){border-top:2px solid #000}
+ .gb td.ba{border-bottom:2px solid #000}.gb td.bb{border-top:2px solid #000}
+}
+
+/* v6: 罫線を細く（4/3倍で組んで0.75倍に縮小→2px→約1.5px, 1px→約0.75px） */
+@media print{
+ .pap{position:relative;height:var(--ph,715px);overflow:hidden;break-inside:avoid}
+ .pp{position:absolute;left:0;top:0;zoom:1.3333;transform:scale(.75);transform-origin:0 0}
 }
 </style></head><body>
 <main id="app"></main><div id="toast"></div>
@@ -472,6 +484,6 @@ function rPaper(){
   <div class="sgn"><span>勝者署名</span><span>主審署名</span><span>レフェリー署名</span></div>
   <div class="lg">（凡例）　W:警告　F：フォルト　D：失格　S：中断　I：ケガ　R:棄権　レ：レフェリー</div>
  </div></div>`}
-function rSheet(){return `<div class="scr">${rScr()}</div><div class="pap">${rPaper()}</div>`}
+function rSheet(){return `<div class="scr">${rScr()}</div><div class="pap" style="--ph:${190+152*V.cfg.games+70}px">${rPaper()}</div>`}
 load();render();
 </script></body></html>
